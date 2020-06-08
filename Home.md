@@ -54,8 +54,11 @@ Every user's .profile should be modified to execute ForgetMeNot.  The
 lines that must be added to the user's .profile are:
 ForgetMeNot
 `if [ ! ?# -eq 4 ]`
+
 	`then echo "Login not allowed." `
+
 	`exit`
+
 `fi`
 
 The script files, _CheckNBack.sh_ and _ForgetMeNot.sh_, can be located in the work directory or placed in /bin or /usr/bin.  CheckNBack.man and ForgetMeNot.man should be loaded into the local man page directory.
