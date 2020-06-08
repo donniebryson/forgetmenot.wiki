@@ -53,6 +53,7 @@ The configuration file is _CheckNBack.cfg_.  It can be stored in /etc/default, t
 Every user's .profile should be modified to execute ForgetMeNot.  The
 lines that must be added to the user's .profile are:
 ForgetMeNot
+
 `if [ ! ?# -eq 4 ]`
 
 	`then echo "Login not allowed." `
