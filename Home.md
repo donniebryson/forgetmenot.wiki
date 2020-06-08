@@ -5,23 +5,10 @@
 ### Introduction
 
 A year ago I took the call we all hate to take - a dead hard drive without a decent backup.  The system was configured for nightly automatic backups.  The operator stopped changing tapes two weeks before the failing hard drive corrupted the files system.  It's a dichotomy.  An easy backup doesn't seem important to the user.  If it's important, then it should take more of their time.  If it takes too much time, then it's too much trouble.  Users don't understand the importance of backups -- until it's too late. However, regardless who lost the data - both the innocent and the guilty lose.  On the way back from the tense trip to the site, I decided it was time to write a backup nagging system.  The goals of the system are
-simple -- make backups easy to perform and very hard to forget.  My solution is the following two script files: CheckNBack and ForgetMeNot. CheckNBack automatically creates an archive from a root crontab entry and ForgetMeNot nags the users when things are not right.
+simple -- make backups easy to perform and very hard to forget.  My solution is the following two script files: _CheckNBack.sh_ and _ForgetMeNot.sh_. _CheckNBack.sh_ automatically creates an archive from a root crontab entry and ForgetMeNot nags the users when things are not right.
 
-Together the two scripts guard against operator negligence.  They inform
-both the operator and their supervisor of potential catastrophes caused
-by those easily forgotten tape drives.  CheckNBack (see source1.txt)
-verifies a tape is in the drive.  It e-mails the supervisor if it isn't.
-It verifies the tape has been changed.  It e-mails the supervisor if
-it hasn't.  It verifies the tape is readable after the backup is complete.
-It e-mails the supervisor if it isn't.  ForgetMeNot (see source2.txt) keeps
-the entire site informed.  When a user logs into the system, they know the
-status of the previous backup.  If there is a problem with the backup, you
-can even disable user login until the problem is resolved.  That will
-certainly get their attention if not their affection.  ForgetMeNot also
-displays the system date and time.  Why?  CheckNBack is executed from
-cron at night.  The correct date and time is very important -- especially
-with a data base management systems without transaction logging.  A backup
-performed while the data base in flux is almost as bad as no backup at all.
+Together the two scripts guard against operator negligence.  They inform both the operator and their supervisor of potential catastrophes caused by those easily forgotten tape drives.  _CheckNBack.sh_ verifies a tape is in the drive.  It e-mails the supervisor if it isn't. It verifies the tape has been changed.  It e-mails the supervisor if it hasn't.  It verifies the tape is readable after the backup is complete. It e-mails the supervisor if it isn't.  _ForgetMeNot.sh_ keeps
+the entire site informed.  When a user logs into the system, they know the status of the previous backup.  If there is a problem with the backup, you can even disable user login until the problem is resolved.  That will certainly get their attention if not their affection.  _ForgetMeNot.sh_ also displays the system date and time.  Why?  _CheckNBack.sh_ is executed from cron at night.  The correct date and time is very important -- especially with a data base management systems without transaction logging.  A backup performed while the data base in flux is almost as bad as no backup at all.
 
 Sub-head: Types of Backups
 
